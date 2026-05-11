@@ -1,0 +1,20 @@
+model:
+  net_type: "res_unet"
+  config:
+    channels_list: [64, 64, 128, 128, 256, 256]
+    bottleneck_channels: 512
+    downsample_list: [False, True, True, True, True, True]
+    attn_list: [False, False, False, False, True, False]
+    n_blocks: 2
+    n_groups: 8
+    attn_heads: 1
+    min_channels_decoder: 1
+training:
+  lr: 3.0e-5
+bayesian:
+  kl_factor: 1.0
+  prior_factor: 1.0
+  posterior_init_factor: 4e-2
+uncertainty:
+  uncertainty_scale: 0.125
+

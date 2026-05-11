@@ -1,0 +1,14 @@
+model:
+  net_type: "unet"
+  config:
+    n_blocks: 1
+    n_blocks_bottleneck: 2
+    min_channels_decoder: 64
+training:
+  lr: 1e-3
+bayesian:
+  kl_factor: 1.0
+  prior_factor: 1.0
+  posterior_init_factor: 4e-3
+uncertainty:
+  uncertainty_scale: 0.25

@@ -1,0 +1,140 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Task Combo: MNIST + Inpainting",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_joint.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "HYDRA_FULL_ERROR": "1"
+            },
+            "args": [
+                "--config-name=mnist",
+                "data.distortion=inpainting_1",
+                "training.train=true",
+                "training.overwrite=true",
+                "uncertainty.distribution=${input:distributionEnum}",
+                "uncertainty.directions=${input:directionsValue}",
+                "bayesian.mcd=${input:mcdToggle}"
+            ]
+        },
+        {
+            "name": "Task Combo: CelebA HQ + Colorization",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_joint.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "HYDRA_FULL_ERROR": "1"
+            },
+            "args": [
+                "--config-name=celeba",
+                "data.distortion=colorization_1",
+                "training.train=true",
+                "training.overwrite=true",
+                "uncertainty.distribution=${input:distributionEnum}",
+                "uncertainty.directions=${input:directionsValue}",
+                "bayesian.mcd=${input:mcdToggle}"
+            ]
+        },
+        {
+            "name": "Task Combo: CelebA HQ + Inpainting Eyes",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_joint.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "HYDRA_FULL_ERROR": "1"
+            },
+            "args": [
+                "--config-name=celeba",
+                "data.distortion=inpainting_2",
+                "training.train=true",
+                "training.overwrite=true",
+                "uncertainty.distribution=${input:distributionEnum}",
+                "uncertainty.directions=${input:directionsValue}",
+                "bayesian.mcd=${input:mcdToggle}"
+            ]
+        },
+        {
+            "name": "Task Combo: Flying Chairs + Optical Flow",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_joint.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "HYDRA_FULL_ERROR": "1"
+            },
+            "args": [
+                "--config-name=flying",
+                "training.train=true",
+                "training.overwrite=true",
+                "uncertainty.distribution=${input:distributionEnum}",
+                "uncertainty.directions=${input:directionsValue}",
+                "bayesian.mcd=${input:mcdToggle}"
+            ]
+        },
+        {
+            "name": "Task Combo: NYU Depth V2 + Depth Estimation",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_joint.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "HYDRA_FULL_ERROR": "1"
+            },
+            "args": [
+                "--config-name=nyu",
+                "training.train=true",
+                "training.overwrite=true",
+                "uncertainty.distribution=${input:distributionEnum}",
+                "uncertainty.directions=${input:directionsValue}",
+                "bayesian.mcd=${input:mcdToggle}"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "distributionEnum",
+            "type": "pickString",
+            "description": "Distribution enum",
+            "options": [
+                "lrd",
+                "d",
+                "m",
+                "lr"
+            ],
+            "default": "lrd"
+        },
+        {
+            "id": "directionsValue",
+            "type": "promptString",
+            "description": "Uncertainty directions (only for LRD)",
+            "default": "8"
+        },
+        {
+            "id": "mcdToggle",
+            "type": "pickString",
+            "description": "Enable Monte Carlo Dropout (MCD)?",
+            "options": [
+                "true",
+                "false"
+            ],
+            "default": "true"
+        }
+    ]
+}

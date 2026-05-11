@@ -1,0 +1,33 @@
+defaults:
+  - config
+  - resunet
+  - _self_
+
+data:
+  name: "nyu_depth_v2"
+  source_name: "converted.h5"
+  destination_name: "converted.h5"
+  distortion: "augmented_distortion"
+  num_workers: 8
+  ood: false
+  img_size: null
+
+training:
+  batch_size: 16
+  max_chunk_size: 16
+  log_every: 100
+  save_min_interval: 600
+  steps: 60000
+  lr_step: 1
+  scheduler_type: null
+  
+
+evaluation:
+  limit_gpu_resources: True
+  limit_large_count: 128
+  limit_storage_capacity: true
+  max_benchmark_samples: 256
+  limit_param_variations: false
+
+uncertainty:
+  min_diag_std: 1e-2

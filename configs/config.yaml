@@ -1,0 +1,80 @@
+defaults:
+  - system
+  - _self_
+
+model:
+  net_type: ???
+  split_model: false
+  split_head: false
+  load_split_model: false
+  update_split_model: false
+  detach_split_model: false
+
+uncertainty:
+  distribution: "lrd"
+  directions: 8
+  gram_schmidt: false
+  nppc_loss: false
+  min_diag_std: ???
+  uncertainty_scale: ???
+
+bayesian:
+  vi: false
+  fo: false
+  mcd: false
+  ensemble: false
+  kl_factor: 1.0
+  prior_factor: 1.0
+  posterior_init_factor: 4e-2
+  mcd_dropout_rate: 0.1
+
+training:
+  steps: ???
+  epochs: null
+  log_every: ???
+  save_min_interval: ???
+  seed: [42]
+  deterministic: false
+  compile: false
+  overwrite: false
+  train: false
+  batch_size: ???
+  max_chunk_size: ???
+  benchmark_every: null
+  trainset_name: "train_set"
+  lr_step: ???
+  scheduler_type: ???
+data:
+  num_workers: 8
+  img_size: ???
+  name: ???
+  # source_name: null
+  # destination_name: null
+  distortion: ???
+
+
+evaluation:
+  fast_evaluation: false
+  # List of dataset subsets to evaluate (e.g. ["valid_subset", "valid_full", "test"])
+  subsets: []
+  full_eval: false
+  full_large_eval: false
+  relative_indices: []
+  indices: []
+  slice_size: null
+  slice_index: null
+  limit_gpu_resources: ???
+  limit_large_count: ???
+  limit_storage_capacity: ???
+  max_benchmark_samples: ???
+  direction_dist_sample: false
+  random_dist_sample: false
+  full_entropy_evaluation: false
+  overwrite: false
+  check_files: true
+
+load: false
+load_path: null
+extra_name: ""
+extra_model_name: ""
+

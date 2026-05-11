@@ -1,0 +1,8 @@
+{
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "notebook.formatOnSave.enabled": true,
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": true,
+    "notebook.formatOnCellExecution": true,
+}

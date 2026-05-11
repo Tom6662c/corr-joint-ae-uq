@@ -1,0 +1,11 @@
+hydra:
+  run:
+    dir: ${results_path}/.hydra/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+results_path: "${oc.env:HOME}/logs/corr-joint-ae/results"
+dataset_path: "${oc.env:HOME}/datasets"
+dataset_sync_path: null
+store_dataset: false
+slurm_job_id: ""
+device: "cuda:0"
+deterministic: false

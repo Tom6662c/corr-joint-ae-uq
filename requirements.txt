@@ -1,0 +1,41 @@
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+einops
+ipython
+hydra-core
+line_profiler
+matplotlib
+numpy
+pandas
+Pillow
+plotly
+python_dateutil
+scikit_learn
+scipy
+seaborn
+statsmodels
+tqdm
+jupyter
+ipywidgets
+ipykernel
+dill
+biopython
+nibabel
+lpips
+torchinfo
+stochman
+umap-learn
+setuptools
+backpack-for-pytorch
+asdfghjkl
+bayesian-torch
+kagglehub
+kornia
+h5py
+more-itertools
+anywidget
+# Optional extras:
+# tikzplotlib
+# nnj

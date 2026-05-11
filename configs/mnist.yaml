@@ -1,0 +1,31 @@
+defaults:
+  - config
+  - unet
+  - _self_
+
+data:
+  name: "mnist"
+  source_name: "MNIST"
+  destination_name: "MNIST"
+  distortion: "inpainting_1"
+  num_workers: 0
+  img_size: null
+
+training:
+  batch_size: 256
+  max_chunk_size: null
+  log_every: 100
+  save_min_interval: 600
+  steps: 60000
+  lr_step: 1
+  scheduler_type: null
+
+evaluation:
+  limit_gpu_resources: False
+  limit_large_count: 128
+  limit_storage_capacity: true
+  max_benchmark_samples: 256
+  limit_param_variations: false
+
+uncertainty:
+  min_diag_std: 1e-2
