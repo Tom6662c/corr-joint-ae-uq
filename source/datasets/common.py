@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from functools import cached_property
-from itertools import batched, chain, product
+from itertools import chain, product
+from more_itertools import batched
 from operator import itemgetter
 from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence

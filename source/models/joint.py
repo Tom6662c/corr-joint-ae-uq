@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import dataclasses
 from collections.abc import Callable, Sequence
-from typing import Self, Any
+from typing import Any
+from typing_extensions import Self
 
 import torch
 import torch.nn as nn
